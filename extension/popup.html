@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video Downloader</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/icon48.png" alt="">
+    <h1>Video Downloader</h1>
+  </header>
+
+  <form id="searchForm">
+    <input id="urlInput" type="text" placeholder="Paste any video link…" autocomplete="off" spellcheck="false">
+    <button id="fetchBtn" type="submit">Fetch</button>
+  </form>
+
+  <div class="options">
+    <label for="cookies">Sign-in cookies</label>
+    <select id="cookies">
+      <option value="">None — public videos</option>
+      <option value="edge">Microsoft Edge</option>
+      <option value="chrome">Chrome</option>
+      <option value="firefox">Firefox</option>
+      <option value="brave">Brave</option>
+    </select>
+  </div>
+
+  <div class="status" id="status"></div>
+
+  <div class="card" id="card">
+    <div class="thumb-wrap" id="thumbWrap">
+      <img id="thumb" alt="">
+      <span class="duration" id="duration" hidden></span>
+    </div>
+    <div class="meta">
+      <div class="title" id="title"></div>
+      <div class="uploader" id="uploader"></div>
+    </div>
+    <div class="controls">
+      <select id="quality">
+        <option value="best">Best quality (auto)</option>
+        <option value="2160">4K 2160p</option>
+        <option value="1440">1440p</option>
+        <option value="1080" selected>Full HD 1080p</option>
+        <option value="720">HD 720p</option>
+        <option value="480">480p</option>
+        <option value="360">360p</option>
+        <option value="audio">Audio only (MP3)</option>
+      </select>
+      <button class="dl" id="dlBtn" type="button">Download</button>
+    </div>
+    <div class="progress-area" id="progressArea">
+      <div class="bar-outer"><div class="bar-inner" id="barInner"></div></div>
+      <div class="progress-text">
+        <span id="stageText">Starting…</span>
+        <span id="pctText">0%</span>
+      </div>
+    </div>
+    <div class="done-actions" id="doneActions">
+      <button id="openFolderBtn" type="button">Open Downloads folder</button>
+    </div>
+  </div>
+
+  <div class="foot">Uses your local downloader service on 127.0.0.1:8090.</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "Video Downloader",
+  "version": "1.0.0",
+  "description": "Download any video from YouTube, TikTok, Instagram, X and 1000+ sites using your local video-downloader service.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAyFP0OtB3m0AikWSLXk/SLX9HMXgH0CpaXU2BO9NjX7Y0dJomO4PdFKQ1hOHv/NeJWEbhSm9dow3By/ZgkAEANxtZot2tvH/If4l9VyMF1Tuh5JHH2VTEQMduMQe3+rFNXz0Yh4tFnmiyam0hWtBPmTV6W9pPompyCGawPYivQJYokmULfOXioms2Etl2fxxk+116Mlnj7Uz4phJEe7liUT9FF/BDUQTOe59TbR5luawcXM6OsGeyq7hSRtBmaGtQhFBLCjX/aPH1vwVxDD+i95cjo7lV07+4LZ2bHmISTJXnVPMdbiEv9ScoUS+Tw7lK23IKV8kJWHrCF08DKBivYQIDAQAB",
+  "permissions": [
+    "downloads",
+    "storage",
+    "activeTab",
+    "contextMenus"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:8090/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Video Downloader",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

@@ -1,0 +1,13 @@
+# Local virtualenv and caches
+.venv/
+__pycache__/
+*.pyc
+
+# Downloaded media and logs
+downloads/
+*.log
+
+# Packaged extension builds and signing keys (never commit the private key)
+extension_dist/
+*.pem
+*.crx

@@ -1,0 +1,154 @@
+:root {
+  --bg: #0f1117;
+  --card: #181b23;
+  --field: #12141b;
+  --border: #2a2f3d;
+  --accent: #4f8cff;
+  --accent2: #7c5cff;
+  --text: #e8eaf0;
+  --muted: #8b93a7;
+  --ok: #34d399;
+  --err: #f87171;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { width: 380px; }
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: radial-gradient(520px 260px at 50% -10%, #1b2440 0%, var(--bg) 60%);
+  color: var(--text);
+  padding: 14px;
+  font-size: 13px;
+}
+
+header { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+header img { width: 22px; height: 22px; border-radius: 6px; }
+h1 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+form { display: flex; gap: 6px; }
+
+input[type="text"] {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 11px;
+  font-size: 13px;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  outline: none;
+  font-family: inherit;
+}
+input[type="text"]:focus { border-color: var(--accent); }
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  color: #fff;
+  border: none;
+  border-radius: 9px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  padding: 9px 15px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: opacity .15s, transform .1s;
+  white-space: nowrap;
+}
+button:hover { opacity: .92; }
+button:active { transform: scale(.98); }
+button:disabled { opacity: .5; cursor: default; }
+
+.options {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 9px;
+  color: var(--muted);
+  font-size: 11.5px;
+  flex-wrap: wrap;
+}
+select {
+  padding: 6px 8px;
+  font-size: 12px;
+  color: var(--text);
+  background: var(--field);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  outline: none;
+  cursor: pointer;
+  font-family: inherit;
+  max-width: 100%;
+}
+
+.status {
+  margin-top: 10px;
+  min-height: 17px;
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.4;
+  word-break: break-word;
+}
+.status.error { color: var(--err); }
+
+.card {
+  display: none;
+  margin-top: 11px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.card.show { display: block; animation: pop .2s ease; }
+@keyframes pop { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+
+.thumb-wrap { position: relative; aspect-ratio: 16/9; background: #000; }
+.thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.duration {
+  position: absolute; right: 8px; bottom: 8px; padding: 2px 6px;
+  background: rgba(0, 0, 0, .8); border-radius: 5px; font-size: 11px; font-weight: 600;
+}
+.meta { padding: 10px 12px 4px; }
+.title { font-size: 13px; font-weight: 600; line-height: 1.35; word-break: break-word; }
+.uploader { color: var(--muted); font-size: 11.5px; margin-top: 3px; }
+
+.controls { display: flex; gap: 7px; padding: 9px 12px 12px; }
+.controls select { flex: 1; min-width: 0; padding: 8px 9px; font-size: 12.5px; }
+.controls .dl {
+  padding: 8px 18px;
+  background: linear-gradient(90deg, #10b981, #059669);
+  font-weight: 700;
+}
+
+.progress-area { display: none; padding: 0 12px 12px; }
+.progress-area.show { display: block; }
+.bar-outer { height: 8px; background: var(--field); border: 1px solid var(--border); border-radius: 99px; overflow: hidden; }
+.bar-inner {
+  height: 100%; width: 0%; border-radius: 99px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  transition: width .3s ease;
+}
+.progress-text { display: flex; justify-content: space-between; gap: 8px; margin-top: 6px; font-size: 11.5px; color: var(--muted); }
+.done-msg { color: var(--ok); font-weight: 600; }
+
+.done-actions { display: none; padding: 0 12px 12px; }
+.done-actions.show { display: flex; gap: 7px; }
+.done-actions button { padding: 7px 12px; font-size: 12px; background: #232838; border: 1px solid var(--border); font-weight: 600; }
+
+.foot { margin-top: 11px; color: var(--muted); font-size: 10.5px; text-align: center; line-height: 1.4; }
+
+.spinner {
+  display: inline-block; width: 12px; height: 12px; margin-right: 6px;
+  border: 2px solid var(--muted); border-top-color: transparent;
+  border-radius: 50%; animation: spin .7s linear infinite; vertical-align: -2px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
